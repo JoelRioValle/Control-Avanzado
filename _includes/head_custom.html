@@ -1,0 +1,118 @@
+<style>
+  :root {
+    --course-ink: #163e3a;
+    --course-muted: #4d655e;
+    --course-accent: #086b5b;
+    --course-border: #c8dfd4;
+    --course-surface: #f8fbf9;
+  }
+
+  body {
+    background: var(--course-surface);
+    color: var(--course-ink);
+  }
+
+  a, a:visited { color: var(--course-accent); }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--course-accent);
+    outline-offset: 3px;
+  }
+
+  .side-bar, .site-header { background: #e4f3ed; }
+  .site-title, .site-title:visited { color: var(--course-ink); }
+  .nav-list .nav-list-link { color: #315a51; }
+  .nav-list .nav-list-link.active, .nav-list .nav-list-link:hover {
+    background: #cde9dd;
+    color: var(--course-ink);
+  }
+
+  .main-content h1, .main-content h2, .main-content h3 {
+    color: var(--course-ink);
+  }
+
+  .main-content p, .main-content li { line-height: 1.65; }
+  .main-content th { background: #e4f3ed; }
+
+  .course-hero, .project-page-header {
+    margin-bottom: 2rem;
+    padding: clamp(1.5rem, 5vw, 2.75rem);
+    background: #e4f3ed;
+    border: 1px solid var(--course-border);
+    border-radius: 0.75rem;
+  }
+
+  .course-hero h1, .project-page-header h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.2rem, 5vw, 3.15rem);
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+  }
+
+  .course-hero p, .project-page-header p, .project-card p {
+    max-width: 62ch;
+    color: var(--course-muted);
+  }
+
+  .course-hero p:last-child, .project-page-header p:last-child { margin-bottom: 0; }
+
+  .project-card {
+    padding: clamp(1.3rem, 4vw, 2rem);
+    background: white;
+    border: 1px solid var(--course-border);
+    border-radius: 0.75rem;
+  }
+
+  .project-card h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.6rem;
+  }
+
+  .project-card .portfolio-eyebrow, .project-page-header .portfolio-eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--course-accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+  }
+
+  .project-actions {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.1rem;
+  }
+
+  .project-actions .btn-primary { background: var(--course-accent); color: white; }
+  .project-actions .btn-primary:hover { background: #045244; }
+
+  .main-content mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+</style>
+
+{% if page.url == '/dispensado/herramienta/' %}
+<script>
+  window.MathJax = {
+    tex: { displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+    options: {
+      renderActions: {
+        findScript: [11, function (doc) {
+          document.querySelectorAll('script[type^="math/tex"]').forEach(function (element) {
+            const display = element.type.includes('mode=display');
+            const item = new doc.options.MathItem(element.textContent, doc.inputJax[0], display);
+            const anchor = document.createTextNode('');
+            element.replaceWith(anchor);
+            item.start = { node: anchor, delim: '', n: 0 };
+            item.end = { node: anchor, delim: '', n: 0 };
+            doc.math.push(item);
+          });
+        }, '']
+      }
+    }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+{% endif %}
