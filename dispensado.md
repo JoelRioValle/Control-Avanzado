@@ -30,5 +30,5 @@ En la primera prueba trabajamos con un punto de referencia y una orientación de
 
 ## Desarrollo técnico
 
-- [Herramienta y sistemas de referencia]({{ '/dispensado/herramienta/' | relative_url }}). Del montaje en RoboDK a la transformación que usamos en MATLAB.
-- [Cinemática en Simulink]({{ '/dispensado/cinematica/' | relative_url }}). Entradas y salidas del bloque geométrico, continuidad entre poses y comprobación de la punta.
+- [Herramienta y sistemas de referencia](dispensado-herramienta.md). Del montaje en RoboDK a la transformación que usamos en MATLAB.
+- [Cinemática en Simulink](dispensado-cinematica.md). Entradas y salidas del bloque geométrico, continuidad entre poses y comprobación de la punta.
