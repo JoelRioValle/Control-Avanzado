@@ -1,0 +1,13 @@
+title: Control Avanzado
+description: Documentación de proyectos de control y robótica.
+url: "https://joelriovalle.github.io"
+baseurl: "/Control-Avanzado"
+lang: es
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+search_enabled: true
+permalink: pretty
+exclude:
+  - README.md
