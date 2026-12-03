@@ -119,7 +119,8 @@
 
 .main-content .portada-robot h1 {
   margin: 0 0 1rem;
-  font-size: clamp(2.25rem, 3.8vw, 3.4rem);
+  font-size: clamp(2.2rem, 3.7vw, 3.4rem) !important;
+  font-weight: 720;
   letter-spacing: -0.05em;
 }
 
@@ -162,8 +163,13 @@
 
 .portada-robot__datos dt {
   color: var(--portada-texto);
+  text-align: left;
   font-size: 0.875rem;
   font-weight: 400;
+}
+
+.portada-robot__datos dt::after {
+  content: none;
 }
 
 .portada-robot__datos dd {
