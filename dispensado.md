@@ -5,30 +5,37 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /dispensado/
-description: "Modelado de la punta de un dispensador y cálculo de poses para un UR10e en MATLAB, Simulink y RoboDK."
+description: "Simulación del decorado de dos pasteles con UR10e, MATLAB, Simulink y RoboDK."
 ---
 
 <header class="project-page-header">
   <p class="portfolio-eyebrow">MATLAB · SIMULINK · ROBODK</p>
   <h1>Dispensado con UR10e</h1>
-  <p>Para colocar material sobre una superficie necesitamos controlar dónde cae la punta de la boquilla y hacia dónde apunta. Ambas condiciones definen la pose que pedimos al robot.</p>
+  <p>Una boquilla traza un contorno en la superficie superior y otro en la cara frontal de cada pastel. El UR10e cambia de orientación entre caras y la banda coloca la segunda pieza frente al robot.</p>
+  <div class="project-actions">
+    <a class="btn btn-primary" href="{{ '/dispensado/resultados/' | relative_url }}">Ver demostración</a>
+    <a href="{{ '/dispensado/archivos/' | relative_url }}">Archivos de simulación</a>
+  </div>
 </header>
 
-## Aplicación propuesta
+<div class="dispensado-estacion">
+  <div>
+    <h2>Estación de decorado</h2>
+    <p>El brazo UR10e lleva el dispensador en la brida. La banda sostiene un pastel de fresa y uno de cacao a 230 mm de separación. En la escena también aparecen el rodillo de salida y la mesa de ingredientes con baliza.</p>
+    <p>La banda se detiene durante el trazado. Al terminar el primer pastel, avanza hasta alinear el segundo con el mismo punto de trabajo. Los contornos se dibujan progresivamente sobre cada pieza.</p>
+  </div>
+  <figure class="dispensado-figure">
+    <img src="{{ '/assets/dispensado/vista-estacion.png' | relative_url }}" alt="UR10e con boquilla vertical frente a la banda, dos pasteles, mesa de ingredientes y baliza en RoboDK." width="890" height="817">
+    <figcaption>Vista de la estación virtual en RoboDK.</figcaption>
+  </figure>
+</div>
 
-Tomamos como caso de diseño la decoración de un pastel rectangular con glaseado. En la cara superior, la boquilla se aproxima desde arriba. Para dibujar sobre una cara lateral, debe girar hacia esa superficie. La orientación de la boquilla y la trayectoria de aplicación se definen para cada cara.
+## Documentación
 
-## Del punto a la pose
-
-En la primera prueba trabajamos con un punto de referencia y una orientación de la herramienta. Esto permite revisar cómo se relacionan el objetivo en Simulink, los seis ángulos articulares y la posición de la punta en la estación virtual. En un recorrido de dispensado, el planificador proporciona una secuencia de estas poses a lo largo del tiempo.
-
-| Etapa | Qué representa en el proyecto |
+| Sección | Contenido |
 |---|---|
-| Planificación | La posición deseada de la punta y la orientación de la boquilla respecto a la base. |
-| Cinemática inversa | La configuración de las seis articulaciones que coloca la herramienta en la pose solicitada. |
-| Visualización | La postura del UR10e en RoboDK, con el dispensador montado en la brida. |
-
-## Desarrollo técnico
-
-- [Herramienta y sistemas de referencia](dispensado-herramienta.md). Del montaje en RoboDK a la transformación que usamos en MATLAB.
-- [Cinemática en Simulink](dispensado-cinematica.md). Entradas y salidas del bloque geométrico, continuidad entre poses y comprobación de la punta.
+| [Herramienta y sistemas de referencia](dispensado-herramienta.md) | Parámetros del UR10e y transformación entre la brida y la punta. |
+| [Planificación del ciclo](dispensado-trayectoria.md) | Trayectorias, orientaciones y sincronización con la banda. |
+| [Implementación en Simulink](dispensado-cinematica.md) | Señales entre bloques, cinemática y enlace con RoboDK. |
+| [Demostración y validación](dispensado-resultados.md) | Video de los dos pasteles y comparación numérica de las poses. |
+| [Archivos y puesta en marcha](dispensado-archivos.md) | Modelo, estación, scripts, geometrías y pasos de ejecución. |

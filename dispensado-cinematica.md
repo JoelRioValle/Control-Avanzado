@@ -2,36 +2,32 @@
 layout: default
 title: "Cinemática en Simulink"
 parent: "Dispensado con UR10e"
-nav_order: 2
+nav_order: 3
 permalink: /dispensado/cinematica/
 ---
 
 # Cinemática en Simulink
 
-El bloque de cinemática inversa geométrica recibe la pose deseada de la boquilla y calcula los ángulos del UR10e. Esta separación permite probar una pose fija y después alimentar el mismo bloque con una trayectoria.
+La simulación calcula la secuencia de poses de la boquilla, resuelve los seis ángulos del UR10e y los envía a la estación virtual. El modelo conserva algunas etiquetas de la plantilla UR3. Sus transformaciones, parámetros DH y robot seleccionado en RoboDK corresponden al **UR10e**.
 
-## Señales del modelo
+## Recorrido de las señales
 
-| Señal | Significado | Unidades |
+| Bloque o función | Entrada | Salida y destino |
 |---|---|---|
-| `xd, yd, zd` | Coordenadas deseadas del TCP respecto a la base. | m |
-| `Rd` | Matriz de orientación deseada del TCP respecto a la base. Sus columnas son los ejes de la herramienta expresados en la base. | Adimensional, 3 × 3 |
-| `q_anterior` | Configuración de referencia para elegir entre las soluciones geométricas. En el primer instante se usa la postura inicial. | rad, 6 valores |
-| `q` | Ángulos articulares calculados para la pose. | rad, 6 valores |
+| `Ciclo_dos_pasteles` | Tiempo global del reloj, en s | `t_local` hacia el planificador y `linea = [t; pieza; avance]` hacia la animación. |
+| Planificación de trayectorias | Tiempo local de la pieza | `xd, yd, zd` en m y `Rd` de 3 × 3 hacia la inversa. `bordes` de 8 × 7 en mm hacia la animación. |
+| `CI_UR10e_TCP` | Posición y orientación del TCP respecto a la base | Seis posiciones articulares `q` en radianes. |
+| Mover robot RoboDK | `q`, `bordes` y `linea` | Convierte `q` a grados y llama a `LineaPasteleria_RoboDK`. |
+| `LineaPasteleria_RoboDK` | Ángulos en grados, cordón en mm y avance de banda en m | Actualiza el UR10e, las piezas, el rodillo y el cordón en la estación abierta. |
 
-Primero construimos la pose del TCP con la posición y la orientación. Después aplicamos la transformación de la herramienta para obtener el objetivo de la brida. La cinemática inversa considera distintas configuraciones de hombro, codo y muñeca. Entre las soluciones válidas se elige una cercana a la configuración anterior para favorecer la continuidad del movimiento.
+## Resolución geométrica
 
-## Posiciones o velocidades articulares
+Primero despejamos la pose deseada de la brida con la [transformación fija de la herramienta](dispensado-herramienta.md). La inversa usa esa pose y las dimensiones del brazo para calcular el hombro, la muñeca y el codo mediante trigonometría. Los seis ángulos quedan normalizados entre −π y π. La elección de signos en las ecuaciones fija la rama geométrica usada en este recorrido.
 
-En la solución geométrica, la salida ya contiene **posiciones articulares**. Para representar esa postura convertimos los seis ángulos de radianes a grados en la interfaz con RoboDK y actualizamos el robot virtual.
+La función que mueve el robot convierte los ángulos una vez. El script envía cada posición articular con `setJoints` en el simulador. Las unidades internas del modelo son metros y radianes. Las poses de la estación y el dibujo del cordón se expresan en milímetros.
 
-El control cinemático diferencial usa el **Jacobiano referido al TCP**. En ese esquema se calculan velocidades articulares y se integran para obtener posiciones. Son dos formas de obtener el movimiento del brazo. El bloque geométrico puede alimentar por sí mismo la visualización de una pose.
+## Lazo cinemático y comprobación
 
-## Comprobación de una pose
+El modelo conserva en paralelo un control cinemático de posición. Su Jacobiano calcula las velocidades articulares a partir de la velocidad deseada y del error cartesiano. El integrador de esa rama produce las posiciones articulares que recibe la cinemática directa conectada a los alcances `ex`, `ey` y `ez`.
 
-1. Fijamos la posición y la orientación deseadas de la boquilla respecto a la base.
-2. Calculamos las articulaciones y reconstruimos la pose de la punta con la cinemática directa y la transformación de montaje.
-3. Comparamos las coordenadas reconstruidas con la referencia. Para revisar la orientación comparamos también los ejes de ambas poses. Una coincidencia en XYZ por sí sola deja abierta la dirección de salida del material.
-4. En RoboDK seleccionamos el TCP del dispensador y la misma referencia usada en Simulink. Así podemos leer la pose en la estación y contrastarla con el cálculo.
-
-Esta prueba permite estudiar una configuración del robot. La continuidad entre configuraciones y el trazo que describe la boquilla se evalúan al recorrer una secuencia completa.
+Para comprobar la pose que se envía a RoboDK, aplicamos la cinemática directa al vector de ángulos de **la inversa geométrica** y comparamos el TCP reconstruido con la consigna. Los resultados de esa prueba están en [Demostración y validación](dispensado-resultados.md).

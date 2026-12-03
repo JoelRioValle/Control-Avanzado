@@ -8,7 +8,26 @@ permalink: /dispensado/herramienta/
 
 # Herramienta y sistemas de referencia
 
-La **brida** es la superficie de montaje en la última articulación del UR10e. El **TCP** (*Tool Center Point*) es el punto que situamos en la punta de la boquilla. La distancia entre ambos hace que, al girar la muñeca con la brida en una posición fija, la punta describa un arco.
+La **brida** es la superficie de montaje en la última articulación del UR10e. El **TCP** (*Tool Center Point*) es el punto que situamos en la punta de la boquilla. Al girar la muñeca, el desplazamiento entre la brida y la punta cambia de dirección junto con la herramienta.
+
+## Parámetros del UR10e
+
+Las transformaciones de la base a la brida se calculan con la convención de Denavit–Hartenberg estándar. El ángulo de cada articulación es la variable del eslabón.
+
+| Articulación | a [m] | d [m] | α [rad] |
+|---|---:|---:|---:|
+| 1 | 0 | 0.1807 | π/2 |
+| 2 | −0.6127 | 0 | 0 |
+| 3 | −0.57155 | 0 | 0 |
+| 4 | 0 | 0.17415 | π/2 |
+| 5 | 0 | 0.11985 | −π/2 |
+| 6 | 0 | 0.11655 | 0 |
+
+[Tabla de parámetros de Universal Robots](https://www.universal-robots.com/developer/hardware-and-motion/robot-motion-dh-parameters/)
+
+## Referencia de la estación
+
+La referencia `Estacion_decorado` tiene la orientación de la base del brazo. El script la sitúa en **[457.594, −116.7441, 850] mm** respecto a `UR10e Base`. Los pasteles se mueven sobre su eje Y. La planificación del TCP usa la base del robot y el cordón se dibuja en las coordenadas locales de cada pastel.
 
 ## Montaje en RoboDK
 
